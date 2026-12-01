@@ -30,6 +30,19 @@ export class ApiError extends Error {
   }
 }
 
+const MAX_QUERY_RETRIES = 3;
+
+export function shouldRetryQuery(
+  failureCount: number,
+  error: unknown,
+): boolean {
+  if (error instanceof ApiError && !error.retryable) {
+    return false;
+  }
+
+  return failureCount < MAX_QUERY_RETRIES;
+}
+
 export async function fetchJson<TSchema extends z.ZodType>(
   path: string,
   schema: TSchema,

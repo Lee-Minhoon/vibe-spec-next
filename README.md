@@ -13,6 +13,7 @@ The app is frontend-only. The routes under `src/app/api` are a mock that stands 
 - [react-hook-form](https://react-hook-form.com) and [zod](https://zod.dev)
 - [date-fns](https://date-fns.org)
 - [Biome](https://biomejs.dev) for linting and formatting
+- [Vitest](https://vitest.dev) for unit tests of pure functions
 
 ## Getting started
 
@@ -54,6 +55,7 @@ src/
 | --- | --- |
 | `pnpm dev` | Start the development server |
 | `pnpm build` | Build for production, including type checking |
+| `pnpm test` | Run unit tests with Vitest |
 | `pnpm lint` | Check with Biome |
 | `pnpm format` | Format with Biome |
 
