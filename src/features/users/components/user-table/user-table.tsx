@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
+import { useRouter } from "next/navigation";
 import { useQueryStates } from "nuqs";
 
 import { DataTable, type DataTableManualState } from "@/components/data-table";
@@ -22,6 +23,7 @@ import {
 } from "@/features/users/search-params";
 
 function UserTable() {
+  const router = useRouter();
   const [params, setParams] = useQueryStates(userListSearchParams);
 
   const { data, error, isPending, isPlaceholderData, isFetching, refetch } =
@@ -72,6 +74,7 @@ function UserTable() {
           columns={userTableColumns}
           data={data.items}
           manual={manual}
+          onRowClick={(user) => router.push(`/users/${user.id}`)}
           emptyMessage="No users found."
           className={cn(
             "transition-opacity",

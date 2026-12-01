@@ -1,6 +1,6 @@
 import { mockUsers } from "./mocks";
 import { USER_PAGE_SIZE } from "./search-params";
-import type { UserList, UserListParams } from "./types";
+import type { User, UserList, UserListParams } from "./types";
 
 export async function listUsers(params: UserListParams): Promise<UserList> {
   const search = params.search.trim().toLowerCase();
@@ -26,4 +26,8 @@ export async function listUsers(params: UserListParams): Promise<UserList> {
     items: sorted.slice(start, start + USER_PAGE_SIZE),
     total: filtered.length,
   };
+}
+
+export async function getUser(id: string): Promise<User | undefined> {
+  return mockUsers.find((user) => user.id === id);
 }

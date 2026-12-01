@@ -1,23 +1,30 @@
 "use client";
 
+import Link from "next/link";
+
 import { createDataTableColumnHelper } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
-import { roleLabels, statusLabels } from "@/features/users/labels";
-import type { User, UserStatus } from "@/features/users/types";
+import {
+  roleLabels,
+  statusLabels,
+  statusVariants,
+} from "@/features/users/labels";
+import type { User } from "@/features/users/types";
 import { formatDate } from "@/lib/date";
-
-const statusVariants = {
-  active: "secondary",
-  invited: "outline",
-  suspended: "destructive",
-} as const satisfies Record<UserStatus, string>;
 
 const columnHelper = createDataTableColumnHelper<User>();
 
 const userTableColumns = columnHelper.columns([
   columnHelper.accessor("name", {
     header: "Name",
-    cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+    cell: (info) => (
+      <Link
+        href={`/users/${info.row.original.id}`}
+        className="font-medium underline-offset-4 hover:underline"
+      >
+        {info.getValue()}
+      </Link>
+    ),
   }),
   columnHelper.accessor("email", { header: "Email" }),
   columnHelper.accessor("role", {

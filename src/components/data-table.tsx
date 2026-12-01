@@ -84,7 +84,19 @@ type DataTableProps<TData extends RowData> = {
   emptyMessage?: React.ReactNode;
   className?: string;
   manual?: DataTableManualState;
+  onRowClick?: (row: TData) => void;
 };
+
+const INTERACTIVE_SELECTOR = "a, button, input, select, textarea, label";
+
+function isPlainRowClick(event: React.MouseEvent<HTMLTableRowElement>) {
+  const startedOnControl =
+    event.target instanceof Element &&
+    event.target.closest(INTERACTIVE_SELECTOR) !== null;
+  const isSelectingText = Boolean(window.getSelection()?.toString());
+
+  return !startedOnControl && !isSelectingText;
+}
 
 function DataTable<TData extends RowData>({
   columns,
@@ -93,6 +105,7 @@ function DataTable<TData extends RowData>({
   emptyMessage = "No results.",
   className,
   manual,
+  onRowClick,
 }: DataTableProps<TData>) {
   const table = useTable({
     features: dataTableFeatures,
@@ -162,7 +175,18 @@ function DataTable<TData extends RowData>({
           <TableBody>
             {rows.length > 0 ? (
               rows.map((row) => (
-                <TableRow key={row.id}>
+                <TableRow
+                  key={row.id}
+                  className={cn(onRowClick && "cursor-pointer")}
+                  onClick={
+                    onRowClick &&
+                    ((event) => {
+                      if (isPlainRowClick(event)) {
+                        onRowClick(row.original);
+                      }
+                    })
+                  }
+                >
                   {row.getAllCells().map((cell) => (
                     <TableCell key={cell.id}>
                       <table.FlexRender cell={cell} />

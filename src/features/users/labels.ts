@@ -11,3 +11,9 @@ export const statusLabels: Record<UserStatus, string> = {
   invited: "Invited",
   suspended: "Suspended",
 };
+
+export const statusVariants = {
+  active: "secondary",
+  invited: "outline",
+  suspended: "destructive",
+} as const satisfies Record<UserStatus, string>;
