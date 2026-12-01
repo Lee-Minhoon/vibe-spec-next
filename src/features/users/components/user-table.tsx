@@ -1,10 +1,21 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+
 import {
   createDataTableColumnHelper,
   DataTable,
 } from "@/components/data-table";
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { usersQueryOptions } from "@/features/users/queries";
 import type { User, UserRole, UserStatus } from "@/features/users/types";
 
 const roleLabels: Record<UserRole, string> = {
@@ -47,15 +58,38 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-type UserTableProps = {
-  users: User[];
-};
+function UserTable() {
+  const { data, error, isPending, isFetching, refetch } =
+    useQuery(usersQueryOptions);
 
-function UserTable({ users }: UserTableProps) {
+  if (isPending) {
+    return (
+      <Skeleton role="status" aria-label="Loading users" className="h-64" />
+    );
+  }
+
+  if (error) {
+    return (
+      <Alert variant="destructive">
+        <AlertTitle>Could not load users</AlertTitle>
+        <AlertDescription>{error.message}</AlertDescription>
+        <AlertAction>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            disabled={isFetching}
+          >
+            Try again
+          </Button>
+        </AlertAction>
+      </Alert>
+    );
+  }
+
   return (
-    <DataTable columns={columns} data={users} emptyMessage="No users found." />
+    <DataTable columns={columns} data={data} emptyMessage="No users found." />
   );
 }
 
 export { UserTable };
-export type { UserTableProps };

@@ -1,11 +1,9 @@
-export type UserRole = "admin" | "member" | "viewer";
+import type { z } from "zod";
 
-export type UserStatus = "active" | "invited" | "suspended";
+import type { userRoleSchema, userSchema, userStatusSchema } from "./schemas";
 
-export type User = {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole;
-  status: UserStatus;
-};
+export type UserRole = z.infer<typeof userRoleSchema>;
+
+export type UserStatus = z.infer<typeof userStatusSchema>;
+
+export type User = z.infer<typeof userSchema>;
