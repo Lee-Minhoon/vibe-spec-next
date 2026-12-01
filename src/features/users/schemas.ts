@@ -1,8 +1,18 @@
 import { z } from "zod";
 
-export const userRoleSchema = z.enum(["admin", "member", "viewer"]);
+export const userRoles = ["admin", "member", "viewer"] as const;
 
-export const userStatusSchema = z.enum(["active", "invited", "suspended"]);
+export const userStatuses = ["active", "invited", "suspended"] as const;
+
+export const userSortFields = ["name", "email", "role", "status"] as const;
+
+export const sortOrders = ["asc", "desc"] as const;
+
+export const userRoleSchema = z.enum(userRoles);
+
+export const userStatusSchema = z.enum(userStatuses);
+
+export const userSortFieldSchema = z.enum(userSortFields);
 
 export const userSchema = z.object({
   id: z.string(),
@@ -12,4 +22,7 @@ export const userSchema = z.object({
   status: userStatusSchema,
 });
 
-export const usersSchema = z.array(userSchema);
+export const userListSchema = z.object({
+  items: z.array(userSchema),
+  total: z.number().int().min(0),
+});

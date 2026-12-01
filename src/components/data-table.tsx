@@ -5,9 +5,12 @@ import {
   createColumnHelper,
   createPaginatedRowModel,
   createSortedRowModel,
+  functionalUpdate,
+  type PaginationState,
   type RowData,
   rowPaginationFeature,
   rowSortingFeature,
+  type SortingState,
   sortFn_alphanumeric,
   sortFn_basic,
   sortFn_datetime,
@@ -15,6 +18,7 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
+import { cn } from "cn";
 import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -65,11 +69,21 @@ const ariaSortValues = {
   none: "none",
 } as const;
 
+type DataTableManualState = {
+  rowCount: number;
+  pagination: PaginationState;
+  onPaginationChange: (pagination: PaginationState) => void;
+  sorting: SortingState;
+  onSortingChange: (sorting: SortingState) => void;
+};
+
 type DataTableProps<TData extends RowData> = {
   columns: DataTableColumn<TData>[];
   data: TData[];
   pageSize?: number;
   emptyMessage?: React.ReactNode;
+  className?: string;
+  manual?: DataTableManualState;
 };
 
 function DataTable<TData extends RowData>({
@@ -77,12 +91,24 @@ function DataTable<TData extends RowData>({
   data,
   pageSize = 10,
   emptyMessage = "No results.",
+  className,
+  manual,
 }: DataTableProps<TData>) {
   const table = useTable({
     features: dataTableFeatures,
     columns,
     data,
     initialState: { pagination: { pageIndex: 0, pageSize } },
+    ...(manual && {
+      manualPagination: true,
+      manualSorting: true,
+      rowCount: manual.rowCount,
+      state: { pagination: manual.pagination, sorting: manual.sorting },
+      onPaginationChange: (updater) =>
+        manual.onPaginationChange(functionalUpdate(updater, manual.pagination)),
+      onSortingChange: (updater) =>
+        manual.onSortingChange(functionalUpdate(updater, manual.sorting)),
+    }),
   });
 
   const rows = table.getRowModel().rows;
@@ -90,7 +116,7 @@ function DataTable<TData extends RowData>({
   const { pageIndex } = table.state.pagination;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className={cn("flex flex-col gap-2", className)}>
       <div className="overflow-hidden rounded-md border">
         <Table>
           <TableHeader>
@@ -188,4 +214,9 @@ function DataTable<TData extends RowData>({
 }
 
 export { createDataTableColumnHelper, DataTable, dataTableFeatures };
-export type { DataTableColumn, DataTableFeatures, DataTableProps };
+export type {
+  DataTableColumn,
+  DataTableFeatures,
+  DataTableManualState,
+  DataTableProps,
+};
