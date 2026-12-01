@@ -10,8 +10,7 @@ import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserTable } from "@/features/users/components/user-table/user-table";
 import { UserTableToolbar } from "@/features/users/components/user-table/user-table-toolbar";
-import { listUsers } from "@/features/users/data";
-import { userQueryKeys } from "@/features/users/queries";
+import { userListQueryOptions } from "@/features/users/queries";
 import { loadUserListParams } from "@/features/users/search-params";
 
 export const metadata: Metadata = {
@@ -44,12 +43,7 @@ async function PrefetchedUserTable({
   const params = await loadUserListParams(searchParams);
   const queryClient = new QueryClient();
 
-  await queryClient
-    .query({
-      queryKey: userQueryKeys.list(params),
-      queryFn: () => listUsers(params),
-    })
-    .catch(noop);
+  await queryClient.query(userListQueryOptions(params)).catch(noop);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

@@ -6,8 +6,9 @@ import { Suspense } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { fetchUser } from "@/features/users/api";
 import { UserDetail } from "@/features/users/components/user-detail";
-import { getUser } from "@/features/users/data";
+import { ApiError } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "User",
@@ -42,11 +43,13 @@ export default function UserPage({ params }: UserPageProps) {
 
 async function LoadedUserDetail({ params }: Pick<UserPageProps, "params">) {
   const { id } = await params;
-  const user = await getUser(id);
+  const user = await fetchUser(id).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
 
-  if (!user) {
-    notFound();
-  }
+    throw error;
+  });
 
   return (
     <div className="w-full">

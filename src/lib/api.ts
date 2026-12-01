@@ -1,5 +1,17 @@
 import type { z } from "zod";
 
+function getApiBaseUrl(): string {
+  if (process.env.NEXT_PUBLIC_API_BASE_URL) {
+    return process.env.NEXT_PUBLIC_API_BASE_URL;
+  }
+
+  if (typeof window !== "undefined") {
+    return "/api";
+  }
+
+  return `http://localhost:${process.env.PORT ?? 3000}/api`;
+}
+
 type ApiErrorOptions = {
   status?: number;
   retryable: boolean;
@@ -19,11 +31,11 @@ export class ApiError extends Error {
 }
 
 export async function fetchJson<TSchema extends z.ZodType>(
-  input: string,
+  path: string,
   schema: TSchema,
   init?: RequestInit,
 ): Promise<z.infer<TSchema>> {
-  const response = await fetch(input, init);
+  const response = await fetch(`${getApiBaseUrl()}${path}`, init);
   const { status } = response;
 
   if (!response.ok) {
