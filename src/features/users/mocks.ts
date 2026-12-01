@@ -7,6 +7,7 @@ export const mockUsers: User[] = [
     email: "ada@example.com",
     role: "admin",
     status: "active",
+    joinedAt: "2024-01-15",
   },
   {
     id: "2",
@@ -14,6 +15,7 @@ export const mockUsers: User[] = [
     email: "alan@example.com",
     role: "member",
     status: "active",
+    joinedAt: "2024-03-02",
   },
   {
     id: "3",
@@ -21,6 +23,7 @@ export const mockUsers: User[] = [
     email: "grace@example.com",
     role: "admin",
     status: "active",
+    joinedAt: "2024-06-21",
   },
   {
     id: "4",
@@ -28,6 +31,7 @@ export const mockUsers: User[] = [
     email: "linus@example.com",
     role: "member",
     status: "invited",
+    joinedAt: "2026-11-18",
   },
   {
     id: "5",
@@ -35,6 +39,7 @@ export const mockUsers: User[] = [
     email: "margaret@example.com",
     role: "member",
     status: "active",
+    joinedAt: "2024-09-09",
   },
   {
     id: "6",
@@ -42,6 +47,7 @@ export const mockUsers: User[] = [
     email: "dennis@example.com",
     role: "viewer",
     status: "suspended",
+    joinedAt: "2023-12-01",
   },
   {
     id: "7",
@@ -49,6 +55,7 @@ export const mockUsers: User[] = [
     email: "barbara@example.com",
     role: "member",
     status: "active",
+    joinedAt: "2025-02-14",
   },
   {
     id: "8",
@@ -56,6 +63,7 @@ export const mockUsers: User[] = [
     email: "ken@example.com",
     role: "viewer",
     status: "active",
+    joinedAt: "2025-05-30",
   },
   {
     id: "9",
@@ -63,6 +71,7 @@ export const mockUsers: User[] = [
     email: "radia@example.com",
     role: "member",
     status: "invited",
+    joinedAt: "2026-10-27",
   },
   {
     id: "10",
@@ -70,6 +79,7 @@ export const mockUsers: User[] = [
     email: "donald@example.com",
     role: "viewer",
     status: "active",
+    joinedAt: "2025-08-08",
   },
   {
     id: "11",
@@ -77,6 +87,7 @@ export const mockUsers: User[] = [
     email: "katherine@example.com",
     role: "member",
     status: "active",
+    joinedAt: "2025-12-31",
   },
   {
     id: "12",
@@ -84,5 +95,6 @@ export const mockUsers: User[] = [
     email: "tim@example.com",
     role: "admin",
     status: "suspended",
+    joinedAt: "2023-07-04",
   },
 ];

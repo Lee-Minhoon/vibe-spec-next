@@ -4,6 +4,7 @@ import { createDataTableColumnHelper } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import { roleLabels, statusLabels } from "@/features/users/labels";
 import type { User, UserStatus } from "@/features/users/types";
+import { formatDate } from "@/lib/date";
 
 const statusVariants = {
   active: "secondary",
@@ -29,6 +30,12 @@ const userTableColumns = columnHelper.columns([
       <Badge variant={statusVariants[info.getValue()]}>
         {statusLabels[info.getValue()]}
       </Badge>
+    ),
+  }),
+  columnHelper.accessor("joinedAt", {
+    header: "Joined",
+    cell: (info) => (
+      <time dateTime={info.getValue()}>{formatDate(info.getValue())}</time>
     ),
   }),
 ]);

@@ -4,7 +4,13 @@ export const userRoles = ["admin", "member", "viewer"] as const;
 
 export const userStatuses = ["active", "invited", "suspended"] as const;
 
-export const userSortFields = ["name", "email", "role", "status"] as const;
+export const userSortFields = [
+  "name",
+  "email",
+  "role",
+  "status",
+  "joinedAt",
+] as const;
 
 export const sortOrders = ["asc", "desc"] as const;
 
@@ -20,6 +26,7 @@ export const userSchema = z.object({
   email: z.email(),
   role: userRoleSchema,
   status: userStatusSchema,
+  joinedAt: z.iso.date(),
 });
 
 export const userListSchema = z.object({
