@@ -56,6 +56,7 @@ The app supports English (`en`, default) and Korean (`ko`) with next-intl. Every
 - Translate enum values with a template key, for example ``t(`roles.${user.role}`)``, so a missing translation fails type checking.
 - Column definitions that contain text are built in a hook (`useUserTableColumns`) because they need `useTranslations`.
 - A client component that calls `usePathname` needs its own `<Suspense>` boundary, like `LocaleSwitcher` in the root layout.
+- `src/app/[locale]/not-found.tsx` and `error.tsx` are the localized fallback screens. The catch-all `[...rest]/page.tsx` only calls `notFound()` so that unmatched URLs under a locale reach `not-found.tsx`; do not remove it. In this Next.js version the error boundary receives `retry`, not `reset`.
 - The mock API under `src/app/api` is not localized.
 
 # URL state
