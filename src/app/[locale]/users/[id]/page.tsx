@@ -1,22 +1,28 @@
 import { ArrowLeftIcon } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetchUser } from "@/features/users/api";
 import { UserDetail } from "@/features/users/components/user-detail";
+import { Link } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "User",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Users.detail");
 
-type UserPageProps = PageProps<"/users/[id]">;
+  return { title: t("title") };
+}
+
+type UserPageProps = PageProps<"/[locale]/users/[id]">;
 
 export default function UserPage({ params }: UserPageProps) {
+  const t = useTranslations("Users.detail");
+
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-start gap-4 p-4">
       <Link
@@ -24,13 +30,13 @@ export default function UserPage({ params }: UserPageProps) {
         className={buttonVariants({ variant: "ghost", size: "sm" })}
       >
         <ArrowLeftIcon data-icon="inline-start" />
-        Users
+        {t("back")}
       </Link>
       <Suspense
         fallback={
           <Skeleton
             role="status"
-            aria-label="Loading user"
+            aria-label={t("loading")}
             className="h-40 w-full"
           />
         }

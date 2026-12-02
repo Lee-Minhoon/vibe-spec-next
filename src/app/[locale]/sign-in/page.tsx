@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 import {
   Card,
@@ -10,19 +12,21 @@ import {
 import { signIn } from "@/features/auth/actions";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
 
-export const metadata: Metadata = {
-  title: "Sign in",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("SignIn");
+
+  return { title: t("title") };
+}
 
 export default function SignInPage() {
+  const t = useTranslations("SignIn");
+
   return (
     <main className="flex flex-1 items-center justify-center p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Sign in</CardTitle>
-          <CardDescription>
-            Enter your email and password to continue.
-          </CardDescription>
+          <CardTitle>{t("title")}</CardTitle>
+          <CardDescription>{t("description")}</CardDescription>
         </CardHeader>
         <CardContent>
           <SignInForm onSubmit={signIn} />

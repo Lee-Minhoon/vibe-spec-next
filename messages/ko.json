@@ -1,0 +1,86 @@
+{
+  "Metadata": {
+    "title": "vibe-spec-next",
+    "description": "AI 코딩 에이전트와 함께 쓰는 Next.js 프론트엔드 참고 패턴"
+  },
+  "Home": {
+    "title": "vibe-spec-next",
+    "description": "Next.js 참고 패턴 모음입니다. 각 예제는 앱에서 자주 만드는 부분을 구현하는 한 가지 합의된 방식을 보여줍니다.",
+    "signIn": {
+      "title": "로그인 폼",
+      "description": "react-hook-form, zod 검증, 필드 컴포넌트"
+    },
+    "users": {
+      "title": "사용자 표",
+      "description": "서버에서 처리하는 검색, 필터, 정렬, 페이지네이션"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "언어",
+    "en": "English",
+    "ko": "한국어"
+  },
+  "DataTable": {
+    "empty": "결과가 없습니다.",
+    "rowCount": "{count}행",
+    "page": "{pageCount}페이지 중 {page}페이지",
+    "previous": "이전",
+    "next": "다음"
+  },
+  "Errors": {
+    "http": "요청이 실패했습니다. (상태 코드 {status})",
+    "unreadable": "서버 응답을 읽을 수 없습니다.",
+    "unexpected": "서버가 예상하지 못한 형식으로 응답했습니다.",
+    "unknown": "문제가 발생했습니다. 다시 시도해 주세요."
+  },
+  "SignIn": {
+    "title": "로그인",
+    "description": "이메일과 비밀번호를 입력해 주세요.",
+    "email": "이메일",
+    "emailPlaceholder": "you@example.com",
+    "password": "비밀번호",
+    "submit": "로그인",
+    "errors": {
+      "emailInvalid": "올바른 이메일 주소를 입력해 주세요.",
+      "passwordRequired": "비밀번호를 입력해 주세요.",
+      "invalidInput": "올바른 이메일 주소와 비밀번호를 입력해 주세요.",
+      "notConnected": "로그인이 아직 백엔드에 연결되지 않았습니다.",
+      "unknown": "문제가 발생했습니다. 다시 시도해 주세요."
+    }
+  },
+  "Users": {
+    "title": "사용자",
+    "searchLabel": "사용자 검색",
+    "searchPlaceholder": "이름 또는 이메일로 검색",
+    "roleFilterLabel": "역할로 필터",
+    "statusFilterLabel": "상태로 필터",
+    "allRoles": "모든 역할",
+    "allStatuses": "모든 상태",
+    "columns": {
+      "name": "이름",
+      "email": "이메일",
+      "role": "역할",
+      "status": "상태",
+      "joinedAt": "가입일"
+    },
+    "roles": {
+      "admin": "관리자",
+      "member": "멤버",
+      "viewer": "뷰어"
+    },
+    "statuses": {
+      "active": "활성",
+      "invited": "초대됨",
+      "suspended": "정지됨"
+    },
+    "loading": "사용자를 불러오는 중",
+    "loadError": "사용자를 불러오지 못했습니다",
+    "retry": "다시 시도",
+    "empty": "사용자가 없습니다.",
+    "detail": {
+      "title": "사용자",
+      "back": "사용자 목록",
+      "loading": "사용자를 불러오는 중"
+    }
+  }
+}

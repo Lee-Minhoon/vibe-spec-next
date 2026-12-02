@@ -62,7 +62,7 @@ describe("fetchJson", () => {
 
     const error = await catchApiError(fetchJson("/users/1", schema));
 
-    expect(error.message).toBe("The server returned an unexpected response.");
+    expect(error.code).toBe("unexpected");
     expect(error.retryable).toBe(false);
     expect(error.cause).toBeInstanceOf(z.ZodError);
   });
@@ -72,7 +72,7 @@ describe("fetchJson", () => {
 
     const error = await catchApiError(fetchJson("/users/1", schema));
 
-    expect(error.message).toBe("The server returned an unreadable response.");
+    expect(error.code).toBe("unreadable");
     expect(error.retryable).toBe(false);
   });
 
@@ -81,6 +81,7 @@ describe("fetchJson", () => {
 
     const error = await catchApiError(fetchJson("/users/1", schema));
 
+    expect(error.code).toBe("http");
     expect(error.status).toBe(404);
     expect(error.retryable).toBe(false);
   });
@@ -97,10 +98,12 @@ describe("fetchJson", () => {
 
 describe("shouldRetryQuery", () => {
   const notRetryable = new ApiError("Not found.", {
+    code: "http",
     status: 404,
     retryable: false,
   });
   const retryable = new ApiError("Server error.", {
+    code: "http",
     status: 500,
     retryable: true,
   });

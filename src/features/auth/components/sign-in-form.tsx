@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { signInSchema } from "@/features/auth/schemas";
+import { signInErrorCodeSchema, signInSchema } from "@/features/auth/schemas";
 import type { SignInResult, SignInValues } from "@/features/auth/types";
 
 type SignInFormProps = Omit<React.ComponentProps<"form">, "onSubmit"> & {
@@ -20,11 +21,18 @@ type SignInFormProps = Omit<React.ComponentProps<"form">, "onSubmit"> & {
 };
 
 function SignInForm({ onSubmit, ...props }: SignInFormProps) {
+  const t = useTranslations("SignIn");
   const form = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: "", password: "" },
   });
   const { errors, isSubmitting } = form.formState;
+
+  function toTranslatedErrors(message: string | undefined) {
+    const code = signInErrorCodeSchema.safeParse(message).data ?? "unknown";
+
+    return [{ message: t(`errors.${code}`) }];
+  }
 
   const handleSubmit = form.handleSubmit(async (values) => {
     try {
@@ -33,7 +41,7 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
         form.setError("root", { message: result.error });
       }
     } catch {
-      form.setError("root", { message: "Something went wrong. Try again." });
+      form.setError("root", { message: "unknown" });
     }
   });
 
@@ -45,16 +53,20 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="sign-in-email">Email</FieldLabel>
+              <FieldLabel htmlFor="sign-in-email">{t("email")}</FieldLabel>
               <Input
                 {...field}
                 id="sign-in-email"
                 type="email"
                 autoComplete="email"
-                placeholder="you@example.com"
+                placeholder={t("emailPlaceholder")}
                 aria-invalid={fieldState.invalid}
               />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              {fieldState.invalid && (
+                <FieldError
+                  errors={toTranslatedErrors(fieldState.error?.message)}
+                />
+              )}
             </Field>
           )}
         />
@@ -63,7 +75,9 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="sign-in-password">Password</FieldLabel>
+              <FieldLabel htmlFor="sign-in-password">
+                {t("password")}
+              </FieldLabel>
               <Input
                 {...field}
                 id="sign-in-password"
@@ -71,14 +85,20 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
                 autoComplete="current-password"
                 aria-invalid={fieldState.invalid}
               />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              {fieldState.invalid && (
+                <FieldError
+                  errors={toTranslatedErrors(fieldState.error?.message)}
+                />
+              )}
             </Field>
           )}
         />
-        {errors.root && <FieldError errors={[errors.root]} />}
+        {errors.root && (
+          <FieldError errors={toTranslatedErrors(errors.root.message)} />
+        )}
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting && <Spinner data-icon="inline-start" />}
-          Sign in
+          {t("submit")}
         </Button>
       </FieldGroup>
     </form>

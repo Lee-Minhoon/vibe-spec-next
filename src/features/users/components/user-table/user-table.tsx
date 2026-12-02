@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useQueryStates } from "nuqs";
 
 import { DataTable, type DataTableManualState } from "@/components/data-table";
@@ -14,16 +14,21 @@ import {
 } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { userTableColumns } from "@/features/users/components/user-table/user-table-columns";
+import { useUserTableColumns } from "@/features/users/components/user-table/user-table-columns";
 import { userListQueryOptions } from "@/features/users/queries";
 import { userSortFieldSchema } from "@/features/users/schemas";
 import {
   USER_PAGE_SIZE,
   userListSearchParams,
 } from "@/features/users/search-params";
+import { useApiErrorMessage } from "@/hooks/use-api-error-message";
+import { useRouter } from "@/i18n/navigation";
 
 function UserTable() {
+  const t = useTranslations("Users");
+  const getErrorMessage = useApiErrorMessage();
   const router = useRouter();
+  const columns = useUserTableColumns();
   const [params, setParams] = useQueryStates(userListSearchParams);
 
   const { data, error, isPending, isPlaceholderData, isFetching, refetch } =
@@ -51,12 +56,12 @@ function UserTable() {
   return (
     <div aria-busy={isFetching}>
       {isPending && (
-        <Skeleton role="status" aria-label="Loading users" className="h-64" />
+        <Skeleton role="status" aria-label={t("loading")} className="h-64" />
       )}
       {error && (
         <Alert variant="destructive">
-          <AlertTitle>Could not load users</AlertTitle>
-          <AlertDescription>{error.message}</AlertDescription>
+          <AlertTitle>{t("loadError")}</AlertTitle>
+          <AlertDescription>{getErrorMessage(error)}</AlertDescription>
           <AlertAction>
             <Button
               variant="outline"
@@ -64,18 +69,18 @@ function UserTable() {
               onClick={() => refetch()}
               disabled={isFetching}
             >
-              Try again
+              {t("retry")}
             </Button>
           </AlertAction>
         </Alert>
       )}
       {data && !error && (
         <DataTable
-          columns={userTableColumns}
+          columns={columns}
           data={data.items}
           manual={manual}
           onRowClick={(user) => router.push(`/users/${user.id}`)}
-          emptyMessage="No users found."
+          emptyMessage={t("empty")}
           className={cn(
             "transition-opacity",
             isPlaceholderData && "opacity-60",

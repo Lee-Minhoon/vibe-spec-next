@@ -20,6 +20,7 @@ import {
 } from "@tanstack/react-table";
 import { cn } from "cn";
 import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -102,11 +103,12 @@ function DataTable<TData extends RowData>({
   columns,
   data,
   pageSize = 10,
-  emptyMessage = "No results.",
+  emptyMessage,
   className,
   manual,
   onRowClick,
 }: DataTableProps<TData>) {
+  const t = useTranslations("DataTable");
   const table = useTable({
     features: dataTableFeatures,
     columns,
@@ -200,7 +202,7 @@ function DataTable<TData extends RowData>({
                   colSpan={table.getAllLeafColumns().length}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  {emptyMessage}
+                  {emptyMessage ?? t("empty")}
                 </TableCell>
               </TableRow>
             )}
@@ -209,11 +211,14 @@ function DataTable<TData extends RowData>({
       </div>
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">
-          {table.getRowCount()} rows
+          {t("rowCount", { count: table.getRowCount() })}
         </p>
         <div className="flex items-center gap-2">
           <p className="text-xs text-muted-foreground">
-            Page {pageCount === 0 ? 0 : pageIndex + 1} of {pageCount}
+            {t("page", {
+              page: pageCount === 0 ? 0 : pageIndex + 1,
+              pageCount,
+            })}
           </p>
           <Button
             variant="outline"
@@ -221,7 +226,7 @@ function DataTable<TData extends RowData>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            Previous
+            {t("previous")}
           </Button>
           <Button
             variant="outline"
@@ -229,7 +234,7 @@ function DataTable<TData extends RowData>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            Next
+            {t("next")}
           </Button>
         </div>
       </div>

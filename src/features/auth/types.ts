@@ -1,7 +1,9 @@
 import type { z } from "zod";
 
-import type { signInSchema } from "./schemas";
+import type { signInErrorCodeSchema, signInSchema } from "./schemas";
 
 export type SignInValues = z.infer<typeof signInSchema>;
 
-export type SignInResult = { error?: string };
+export type SignInErrorCode = z.infer<typeof signInErrorCodeSchema>;
+
+export type SignInResult = { error?: SignInErrorCode };

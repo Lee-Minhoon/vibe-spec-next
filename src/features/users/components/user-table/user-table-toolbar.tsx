@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useQueryStates } from "nuqs";
 import { useState } from "react";
 
@@ -11,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { roleLabels, statusLabels } from "@/features/users/labels";
 import {
   userRoleSchema,
   userRoles,
@@ -23,20 +23,8 @@ import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
 
 const ALL = "all";
 
-const roleItems = [
-  { value: ALL, label: "All roles" },
-  ...userRoles.map((role) => ({ value: role, label: roleLabels[role] })),
-];
-
-const statusItems = [
-  { value: ALL, label: "All statuses" },
-  ...userStatuses.map((status) => ({
-    value: status,
-    label: statusLabels[status],
-  })),
-];
-
 function UserTableToolbar() {
+  const t = useTranslations("Users");
   const [{ search, role, status }, setParams] =
     useQueryStates(userListSearchParams);
   const [searchInput, setSearchInput] = useState(search);
@@ -45,12 +33,24 @@ function UserTableToolbar() {
     300,
   );
 
+  const roleItems = [
+    { value: ALL, label: t("allRoles") },
+    ...userRoles.map((role) => ({ value: role, label: t(`roles.${role}`) })),
+  ];
+  const statusItems = [
+    { value: ALL, label: t("allStatuses") },
+    ...userStatuses.map((status) => ({
+      value: status,
+      label: t(`statuses.${status}`),
+    })),
+  ];
+
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Input
         type="search"
-        aria-label="Search users"
-        placeholder="Search by name or email"
+        aria-label={t("searchLabel")}
+        placeholder={t("searchPlaceholder")}
         className="w-full sm:w-56"
         value={searchInput}
         onChange={(event) => {
@@ -68,7 +68,7 @@ function UserTableToolbar() {
           })
         }
       >
-        <SelectTrigger aria-label="Filter by role" className="w-32">
+        <SelectTrigger aria-label={t("roleFilterLabel")} className="w-32">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -89,7 +89,7 @@ function UserTableToolbar() {
           })
         }
       >
-        <SelectTrigger aria-label="Filter by status" className="w-32">
+        <SelectTrigger aria-label={t("statusFilterLabel")} className="w-32">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
