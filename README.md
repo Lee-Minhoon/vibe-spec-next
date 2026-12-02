@@ -66,6 +66,30 @@ src/
 | `pnpm lint` | Check with Biome |
 | `pnpm format` | Format with Biome |
 
+## Using this as a template
+
+1. Create your repository from this one and run `pnpm install`.
+2. Rename the project: `name` in `package.json`, the `Metadata` and `Home` entries in `messages/*.json`, and the copyright line in `LICENSE`.
+3. Keep `src/features/users` as a reference while you build your first feature, following the same file layout. Delete it, its routes under `src/app/[locale]/(main)/users`, and its messages once you no longer need it.
+4. When your backend is ready, set `NEXT_PUBLIC_API_BASE_URL` in `.env.local` and delete `src/app/api`. Nothing outside that folder imports from it.
+5. Replace the sign-in action in `src/features/auth/actions.ts`. It is a placeholder that always answers that sign-in is not connected.
+6. To add or remove a language, edit `src/i18n/routing.ts`, add or remove the file in `messages/`, add its name under `LocaleSwitcher` in every messages file, and update the locale map in `src/lib/date.ts`. Type checking and the messages test point out anything you miss.
+
 ## Conventions
 
-The rules these examples follow, and the reasons behind them, are in [CLAUDE.md](CLAUDE.md). It is written for coding agents but is the place to look for any convention in this repo.
+The rules these examples follow, and the reasons behind them, are in [AGENTS.md](AGENTS.md). Coding agents read that file before they work in the repo (`CLAUDE.md` imports it for Claude Code), and it is also the place to look up any convention yourself.
+
+Every push and pull request runs lint, tests, and a production build in GitHub Actions. Run the same checks locally with `pnpm lint`, `pnpm test`, and `pnpm build`.
+
+## Known limitations
+
+- Authentication is not implemented. There are no sessions or protected routes.
+- Without `NEXT_PUBLIC_API_BASE_URL`, server components call the mock API at `http://localhost:$PORT`. That works locally and on a single Node server, but not on serverless hosting.
+- A page for a user that does not exist shows the not-found screen with HTTP status 200, because the response has already started streaming when the lookup fails.
+- A page number beyond the last page (`?page=99`) shows an empty table instead of the last page.
+- Switching language keeps the path but drops the query string, so search and filters reset.
+- A few screen reader labels inside the generated shadcn components are English in every language.
+
+## License
+
+[MIT](LICENSE)
