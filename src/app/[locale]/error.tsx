@@ -3,14 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
+import { StatusScreen } from "@/components/status-screen";
 import { Button } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@/components/ui/empty";
 
 type ErrorBoundaryProps = {
   error: unknown;
@@ -25,18 +19,14 @@ export default function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   }, [error]);
 
   return (
-    <main className="flex flex-1 items-center justify-center p-4">
-      <Empty>
-        <EmptyHeader>
-          <EmptyTitle>{t("title")}</EmptyTitle>
-          <EmptyDescription>{t("description")}</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button variant="outline" onClick={() => retry()}>
-            {t("retry")}
-          </Button>
-        </EmptyContent>
-      </Empty>
-    </main>
+    <StatusScreen
+      title={t("title")}
+      description={t("description")}
+      action={
+        <Button variant="outline" onClick={() => retry()}>
+          {t("retry")}
+        </Button>
+      }
+    />
   );
 }

@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
+import { PageContainer } from "@/components/page-container";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserDetail } from "@/features/users/components/user-detail";
@@ -29,7 +30,7 @@ export default function UserPage({ params }: UserPageProps) {
   const t = useTranslations("Users.detail");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-4">
+    <PageContainer>
       <Link
         href="/users"
         className={buttonVariants({
@@ -48,7 +49,7 @@ export default function UserPage({ params }: UserPageProps) {
       >
         <LoadedUserDetail params={params} />
       </Suspense>
-    </main>
+    </PageContainer>
   );
 }
 
