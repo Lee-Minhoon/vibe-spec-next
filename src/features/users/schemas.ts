@@ -29,6 +29,19 @@ export const userSchema = z.object({
   joinedAt: z.iso.date(),
 });
 
+export const userUpdateErrorCodes = ["nameRequired"] as const;
+
+export const userUpdateErrorCodeSchema = z.enum(userUpdateErrorCodes);
+
+export const userUpdateSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "nameRequired" satisfies (typeof userUpdateErrorCodes)[number]),
+  role: userRoleSchema,
+  status: userStatusSchema,
+});
+
 export const userListSchema = z.object({
   items: z.array(userSchema),
   total: z.number().int().min(0),

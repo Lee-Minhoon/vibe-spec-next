@@ -91,6 +91,18 @@
       "title": "User",
       "back": "Users",
       "loading": "Loading user"
+    },
+    "edit": {
+      "open": "Edit",
+      "title": "Edit user",
+      "description": "Change the name, role, or status of this user.",
+      "name": "Name",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "success": "User updated.",
+      "errors": {
+        "nameRequired": "Enter a name."
+      }
     }
   }
 }

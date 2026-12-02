@@ -1,3 +1,8 @@
+import {
+  dehydrate,
+  HydrationBoundary,
+  QueryClient,
+} from "@tanstack/react-query";
 import { ArrowLeftIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -7,8 +12,8 @@ import { Suspense } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { fetchUser } from "@/features/users/api";
 import { UserDetail } from "@/features/users/components/user-detail";
+import { userQueryOptions } from "@/features/users/queries";
 import { Link } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api";
 
@@ -49,7 +54,9 @@ export default function UserPage({ params }: UserPageProps) {
 
 async function LoadedUserDetail({ params }: Pick<UserPageProps, "params">) {
   const { id } = await params;
-  const user = await fetchUser(id).catch((error: unknown) => {
+  const queryClient = new QueryClient();
+
+  await queryClient.query(userQueryOptions(id)).catch((error: unknown) => {
     if (error instanceof ApiError && error.status === 404) {
       notFound();
     }
@@ -57,5 +64,9 @@ async function LoadedUserDetail({ params }: Pick<UserPageProps, "params">) {
     throw error;
   });
 
-  return <UserDetail user={user} />;
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <UserDetail id={id} />
+    </HydrationBoundary>
+  );
 }

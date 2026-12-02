@@ -1,26 +1,35 @@
+"use client";
+
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { User } from "@/features/users/types";
+import { UserEditDialog } from "@/features/users/components/user-edit-dialog";
+import { userQueryOptions } from "@/features/users/queries";
 import { statusVariants } from "@/features/users/variants";
 import { formatDate } from "@/lib/date";
 
-function UserDetail({ user }: { user: User }) {
+function UserDetail({ id }: { id: string }) {
   const t = useTranslations("Users");
   const locale = useLocale();
+  const { data: user } = useSuspenseQuery(userQueryOptions(id));
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>{user.name}</CardTitle>
         <CardDescription>{user.email}</CardDescription>
+        <CardAction>
+          <UserEditDialog user={user} />
+        </CardAction>
       </CardHeader>
       <CardContent>
         <dl className="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-2">

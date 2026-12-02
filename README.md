@@ -34,11 +34,11 @@ To point the app at a real backend, set `NEXT_PUBLIC_API_BASE_URL` in `.env.loca
 | `/en`, `/ko` | An index of the examples, with a language switcher in the header |
 | `/en/sign-in` | A form with react-hook-form, zod validation, and shadcn `Field` components |
 | `/en/users` | A table with search, filters, sorting, and pagination handled by the server, URL state with nuqs, and server prefetch with TanStack Query |
-| `/en/users/[id]` | A read-only detail page fetched in a server component, with a not-found state |
+| `/en/users/[id]` | A detail page read with `useSuspenseQuery` after a server prefetch, edited in a dialog with `useMutation`, with a not-found state |
 
 Every page is available in English (`/en`) and Korean (`/ko`). A request without a locale prefix is redirected based on the browser's language.
 
-The mock API waits 500ms before answering so that loading states are visible.
+The mock API waits 500ms before answering so that loading states are visible. It keeps its data in memory, so edits are lost when the server restarts.
 
 ## Project layout
 

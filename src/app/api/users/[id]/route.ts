@@ -1,19 +1,36 @@
-import { simulateLatency } from "../../_mock/latency";
-import { getUser } from "../../_mock/users";
+import { userUpdateSchema } from "@/features/users/schemas";
 
-export async function GET(
-  _request: Request,
-  { params }: RouteContext<"/api/users/[id]">,
-) {
+import { simulateLatency } from "../../_mock/latency";
+import { getUser, updateUser } from "../../_mock/users";
+
+type UserRouteContext = RouteContext<"/api/users/[id]">;
+
+function notFoundResponse() {
+  return Response.json({ message: "User not found." }, { status: 404 });
+}
+
+export async function GET(_request: Request, { params }: UserRouteContext) {
   const { id } = await params;
 
   await simulateLatency();
 
   const user = await getUser(id);
 
-  if (!user) {
-    return Response.json({ message: "User not found." }, { status: 404 });
+  return user ? Response.json(user) : notFoundResponse();
+}
+
+export async function PATCH(request: Request, { params }: UserRouteContext) {
+  const { id } = await params;
+  const body: unknown = await request.json().catch(() => null);
+  const values = userUpdateSchema.safeParse(body);
+
+  await simulateLatency();
+
+  if (!values.success) {
+    return Response.json({ message: "Invalid user data." }, { status: 400 });
   }
 
-  return Response.json(user);
+  const user = await updateUser(id, values.data);
+
+  return user ? Response.json(user) : notFoundResponse();
 }

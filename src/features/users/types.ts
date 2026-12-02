@@ -6,6 +6,7 @@ import type {
   userRoleSchema,
   userSchema,
   userStatusSchema,
+  userUpdateSchema,
 } from "./schemas";
 import type { userListSearchParams } from "./search-params";
 
@@ -18,3 +19,5 @@ export type User = z.infer<typeof userSchema>;
 export type UserList = z.infer<typeof userListSchema>;
 
 export type UserListParams = inferParserType<typeof userListSearchParams>;
+
+export type UserUpdateValues = z.infer<typeof userUpdateSchema>;

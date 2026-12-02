@@ -1,7 +1,12 @@
 import { USER_PAGE_SIZE } from "@/features/users/search-params";
-import type { User, UserList, UserListParams } from "@/features/users/types";
+import type {
+  User,
+  UserList,
+  UserListParams,
+  UserUpdateValues,
+} from "@/features/users/types";
 
-const mockUsers: User[] = [
+const seedUsers: User[] = [
   {
     id: "1",
     name: "Ada Lovelace",
@@ -100,6 +105,12 @@ const mockUsers: User[] = [
   },
 ];
 
+const store = globalThis as typeof globalThis & { mockUsers?: User[] };
+
+store.mockUsers ??= seedUsers.map((user) => ({ ...user }));
+
+const mockUsers = store.mockUsers;
+
 export async function listUsers(params: UserListParams): Promise<UserList> {
   const search = params.search.trim().toLowerCase();
 
@@ -128,4 +139,19 @@ export async function listUsers(params: UserListParams): Promise<UserList> {
 
 export async function getUser(id: string): Promise<User | undefined> {
   return mockUsers.find((user) => user.id === id);
+}
+
+export async function updateUser(
+  id: string,
+  values: UserUpdateValues,
+): Promise<User | undefined> {
+  const user = mockUsers.find((candidate) => candidate.id === id);
+
+  if (!user) {
+    return undefined;
+  }
+
+  Object.assign(user, values);
+
+  return user;
 }

@@ -27,6 +27,7 @@ src/features/<name>/
   types.ts          types inferred from the schemas
   api.ts            fetch functions built on fetchJson
   queries.ts        query keys and queryOptions
+  mutations.ts      mutation hooks
   search-params.ts  nuqs parser map, loader, serializer
   variants.ts       badge variants and other non-text display maps
   components/       one folder per component once it has more than two files
@@ -40,11 +41,19 @@ src/features/<name>/
 # Fetching data
 
 - Call the API only through `fetchJson(path, schema)` in `src/lib/api.ts`. It validates the response with zod and throws `ApiError`, which the query client uses to decide whether to retry.
-- **Read-only page**: fetch in an async server component inside `<Suspense>`. Do not add TanStack Query just for loading states. See `src/app/users/[id]/page.tsx`.
-- **List with search, filters, sorting, or pagination**: prefetch on the server with `queryClient.query(options)` and `HydrationBoundary`, then read with `useQuery` and `placeholderData: keepPreviousData`. `useSuspenseQuery` would replace the table with a fallback on every key change. See `src/app/users/page.tsx`.
-- **`useSuspenseQuery`**: only when the query key is fixed for the screen and the data must stay live on the client (mutations, invalidation, polling).
+- **Read-only page**: fetch in an async server component inside `<Suspense>`. Do not add TanStack Query just for loading states.
+- **List with search, filters, sorting, or pagination**: prefetch on the server with `queryClient.query(options)` and `HydrationBoundary`, then read with `useQuery` and `placeholderData: keepPreviousData`. `useSuspenseQuery` would replace the table with a fallback on every key change. See `src/app/[locale]/users/page.tsx`.
+- **`useSuspenseQuery`**: only when the query key is fixed for the screen and the data must stay live on the client (mutations, invalidation, polling). Prefetch it on the server the same way. See `src/app/[locale]/users/[id]/page.tsx`, where the detail card is edited in place.
 - Define each query once with `queryOptions` in `queries.ts` and reuse it for hooks and prefetching.
 - Filtering, sorting, and pagination happen on the server. Do not filter a fetched array on the client.
+
+# Mutations
+
+- Wrap each mutation in a hook in `mutations.ts` (`useUpdateUser`) so the cache update lives in one place, not in the component.
+- Query keys are hierarchical (`userQueryKeys`): `all` > `lists()` > `list(params)`, and `all` > `detail(id)`. After a mutation, write the returned entity into its detail query with `setQueryData`, and invalidate `lists()` so every filtered list refetches.
+- In a form, call `mutateAsync` inside the submit handler and map a failure to the form's root error with `useApiErrorMessage`. Announce success with `toast.add` from `src/components/ui/toast.tsx`.
+- Mount an edit form only while its dialog is open so its default values come from the current data.
+- The mock API keeps its data in memory, so changes are lost when the server restarts.
 
 # Internationalization
 
