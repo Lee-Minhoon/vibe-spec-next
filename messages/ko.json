@@ -101,7 +101,8 @@
       "cancel": "취소",
       "success": "사용자 정보를 수정했습니다.",
       "errors": {
-        "nameRequired": "이름을 입력해 주세요."
+        "nameRequired": "이름을 입력해 주세요.",
+        "unknown": "입력값을 확인하고 다시 시도해 주세요."
       }
     }
   }

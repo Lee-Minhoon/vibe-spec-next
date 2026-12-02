@@ -13,8 +13,9 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { signInErrorCodeSchema, signInSchema } from "@/features/auth/schemas";
+import { signInErrorCodes, signInSchema } from "@/features/auth/schemas";
 import type { SignInResult, SignInValues } from "@/features/auth/types";
+import { resolveErrorCode } from "@/lib/error-code";
 
 type SignInFormProps = Omit<React.ComponentProps<"form">, "onSubmit"> & {
   onSubmit: (values: SignInValues) => Promise<SignInResult>;
@@ -28,8 +29,8 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
   });
   const { errors, isSubmitting } = form.formState;
 
-  function toTranslatedErrors(message: string | undefined) {
-    const code = signInErrorCodeSchema.safeParse(message).data ?? "unknown";
+  function toFieldErrors(message: string | undefined) {
+    const code = resolveErrorCode(signInErrorCodes, message, "unknown");
 
     return [{ message: t(`errors.${code}`) }];
   }
@@ -38,10 +39,10 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
     try {
       const result = await onSubmit(values);
       if (result.error) {
-        form.setError("root", { message: result.error });
+        form.setError("root", { message: t(`errors.${result.error}`) });
       }
     } catch {
-      form.setError("root", { message: "unknown" });
+      form.setError("root", { message: t("errors.unknown") });
     }
   });
 
@@ -63,9 +64,7 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && (
-                <FieldError
-                  errors={toTranslatedErrors(fieldState.error?.message)}
-                />
+                <FieldError errors={toFieldErrors(fieldState.error?.message)} />
               )}
             </Field>
           )}
@@ -86,16 +85,12 @@ function SignInForm({ onSubmit, ...props }: SignInFormProps) {
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && (
-                <FieldError
-                  errors={toTranslatedErrors(fieldState.error?.message)}
-                />
+                <FieldError errors={toFieldErrors(fieldState.error?.message)} />
               )}
             </Field>
           )}
         />
-        {errors.root && (
-          <FieldError errors={toTranslatedErrors(errors.root.message)} />
-        )}
+        {errors.root && <FieldError errors={[errors.root]} />}
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting && <Spinner data-icon="inline-start" />}
           {t("submit")}

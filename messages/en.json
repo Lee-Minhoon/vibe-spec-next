@@ -101,7 +101,8 @@
       "cancel": "Cancel",
       "success": "User updated.",
       "errors": {
-        "nameRequired": "Enter a name."
+        "nameRequired": "Enter a name.",
+        "unknown": "Check this field and try again."
       }
     }
   }

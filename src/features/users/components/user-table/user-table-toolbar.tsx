@@ -4,14 +4,8 @@ import { useTranslations } from "next-intl";
 import { useQueryStates } from "nuqs";
 import { useState } from "react";
 
+import { OptionSelect } from "@/components/option-select";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { userRoles, userStatuses } from "@/features/users/schemas";
 import { userListSearchParams } from "@/features/users/search-params";
 import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
@@ -33,29 +27,18 @@ function FilterSelect<TValue extends string>({
   value,
   onChange,
 }: FilterSelectProps<TValue>) {
-  const items = [{ value: ALL, label: allLabel }, ...options];
-
   return (
-    <Select
-      items={items}
+    <OptionSelect
+      aria-label={label}
+      className="w-32"
+      options={[{ value: ALL, label: allLabel }, ...options]}
       value={value ?? ALL}
-      onValueChange={(selected) =>
+      onChange={(selected) =>
         onChange(
           options.find((option) => option.value === selected)?.value ?? null,
         )
       }
-    >
-      <SelectTrigger aria-label={label} className="w-32">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {items.map((item) => (
-          <SelectItem key={item.value} value={item.value}>
-            {item.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    />
   );
 }
 

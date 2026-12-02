@@ -29,9 +29,7 @@ export const userSchema = z.object({
   joinedAt: z.iso.date(),
 });
 
-export const userUpdateErrorCodes = ["nameRequired"] as const;
-
-export const userUpdateErrorCodeSchema = z.enum(userUpdateErrorCodes);
+export const userUpdateErrorCodes = ["nameRequired", "unknown"] as const;
 
 export const userUpdateSchema = z.object({
   name: z

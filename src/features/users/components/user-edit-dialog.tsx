@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import { OptionSelect } from "@/components/option-select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -23,61 +24,18 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useUpdateUser } from "@/features/users/mutations";
 import {
   userRoles,
   userStatuses,
-  userUpdateErrorCodeSchema,
+  userUpdateErrorCodes,
   userUpdateSchema,
 } from "@/features/users/schemas";
 import type { User, UserUpdateValues } from "@/features/users/types";
 import { useApiErrorMessage } from "@/hooks/use-api-error-message";
-
-type OptionSelectProps<TValue extends string> = {
-  id: string;
-  options: { value: TValue; label: string }[];
-  value: TValue;
-  onChange: (value: TValue) => void;
-};
-
-function OptionSelect<TValue extends string>({
-  id,
-  options,
-  value,
-  onChange,
-}: OptionSelectProps<TValue>) {
-  return (
-    <Select
-      items={options}
-      value={value}
-      onValueChange={(selected) => {
-        if (selected !== null) {
-          onChange(selected);
-        }
-      }}
-    >
-      <SelectTrigger id={id} className="w-full">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
-}
+import { resolveErrorCode } from "@/lib/error-code";
 
 type UserEditFormProps = {
   user: User;
@@ -93,6 +51,12 @@ function UserEditForm({ user, onSaved }: UserEditFormProps) {
     defaultValues: { name: user.name, role: user.role, status: user.status },
   });
   const { errors, isSubmitting } = form.formState;
+
+  function toFieldErrors(message: string | undefined) {
+    const code = resolveErrorCode(userUpdateErrorCodes, message, "unknown");
+
+    return [{ message: t(`edit.errors.${code}`) }];
+  }
 
   const handleSubmit = form.handleSubmit(async (values) => {
     try {
@@ -110,30 +74,20 @@ function UserEditForm({ user, onSaved }: UserEditFormProps) {
         <Controller
           name="name"
           control={form.control}
-          render={({ field, fieldState }) => {
-            const code = userUpdateErrorCodeSchema.safeParse(
-              fieldState.error?.message,
-            ).data;
-
-            return (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="user-edit-name">
-                  {t("edit.name")}
-                </FieldLabel>
-                <Input
-                  {...field}
-                  id="user-edit-name"
-                  autoComplete="off"
-                  aria-invalid={fieldState.invalid}
-                />
-                {code && (
-                  <FieldError
-                    errors={[{ message: t(`edit.errors.${code}`) }]}
-                  />
-                )}
-              </Field>
-            );
-          }}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="user-edit-name">{t("edit.name")}</FieldLabel>
+              <Input
+                {...field}
+                id="user-edit-name"
+                autoComplete="off"
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && (
+                <FieldError errors={toFieldErrors(fieldState.error?.message)} />
+              )}
+            </Field>
+          )}
         />
         <Controller
           name="role"
@@ -145,6 +99,7 @@ function UserEditForm({ user, onSaved }: UserEditFormProps) {
               </FieldLabel>
               <OptionSelect
                 id="user-edit-role"
+                className="w-full"
                 options={userRoles.map((value) => ({
                   value,
                   label: t(`roles.${value}`),
@@ -165,6 +120,7 @@ function UserEditForm({ user, onSaved }: UserEditFormProps) {
               </FieldLabel>
               <OptionSelect
                 id="user-edit-status"
+                className="w-full"
                 options={userStatuses.map((value) => ({
                   value,
                   label: t(`statuses.${value}`),

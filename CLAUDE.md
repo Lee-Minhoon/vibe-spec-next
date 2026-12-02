@@ -76,7 +76,7 @@ The app supports English (`en`, default) and Korean (`ko`) with next-intl. Every
 
 # Forms
 
-Use react-hook-form with `zodResolver` and the shadcn `Field` components, wired with `Controller`. Submit handlers return `{ error?: ErrorCode }` for expected failures instead of throwing, and validation messages in the schema are error codes that the form translates. See `src/features/auth/components/sign-in-form.tsx`.
+Use react-hook-form with `zodResolver` and the shadcn `Field` components, wired with `Controller`. Validation messages in the schema are error codes from an `as const` list. The form turns a field error into text with `resolveErrorCode` from `src/lib/error-code.ts` and a local `toFieldErrors` function, and sets the root error as already translated text. Submit handlers return `{ error?: ErrorCode }` for expected failures instead of throwing. Use `OptionSelect` from `src/components/option-select.tsx` for a select over a fixed list of values. See `src/features/auth/components/sign-in-form.tsx`.
 
 # Tables
 
