@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-import { PageContainer } from "@/components/page-container";
 import {
   Card,
   CardContent,
@@ -23,16 +22,14 @@ export default function SignInPage() {
   const t = useTranslations("SignIn");
 
   return (
-    <PageContainer centered>
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>{t("title")}</CardTitle>
-          <CardDescription>{t("description")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <SignInForm onSubmit={signIn} />
-        </CardContent>
-      </Card>
-    </PageContainer>
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>{t("title")}</CardTitle>
+        <CardDescription>{t("description")}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <SignInForm onSubmit={signIn} />
+      </CardContent>
+    </Card>
   );
 }

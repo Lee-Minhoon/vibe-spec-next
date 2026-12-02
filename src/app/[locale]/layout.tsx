@@ -1,4 +1,3 @@
-import { cn } from "cn";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { locale as rootLocale } from "next/root-params";
@@ -8,7 +7,6 @@ import { Suspense } from "react";
 import "../globals.css";
 
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { pageWidthClassName } from "@/components/page-container";
 import { Providers } from "@/components/providers";
 import { routing } from "@/i18n/routing";
 
@@ -46,9 +44,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <Providers>
-            <header
-              className={cn(pageWidthClassName, "flex justify-end p-4 pb-0")}
-            >
+            <header className="page-width flex justify-end p-4 pb-0">
               <Suspense fallback={<div className="h-6" />}>
                 <LocaleSwitcher />
               </Suspense>

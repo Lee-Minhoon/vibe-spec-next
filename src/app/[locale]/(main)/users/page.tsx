@@ -9,7 +9,6 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { PageContainer } from "@/components/page-container";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserTable } from "@/features/users/components/user-table/user-table";
 import { UserTableToolbar } from "@/features/users/components/user-table/user-table-toolbar";
@@ -28,7 +27,7 @@ export default function UsersPage({ searchParams }: UsersPageProps) {
   const t = useTranslations("Users");
 
   return (
-    <PageContainer>
+    <>
       <h1 className="font-heading text-sm font-medium">{t("title")}</h1>
       <Suspense fallback={<Skeleton className="h-7 w-full sm:w-124" />}>
         <UserTableToolbar />
@@ -40,7 +39,7 @@ export default function UsersPage({ searchParams }: UsersPageProps) {
       >
         <PrefetchedUserTable searchParams={searchParams} />
       </Suspense>
-    </PageContainer>
+    </>
   );
 }
 

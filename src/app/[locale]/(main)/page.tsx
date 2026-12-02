@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 
-import { PageContainer } from "@/components/page-container";
 import {
   Card,
   CardDescription,
@@ -18,7 +17,7 @@ export default function HomePage() {
   const t = useTranslations("Home");
 
   return (
-    <PageContainer>
+    <>
       <div className="flex flex-col gap-1">
         <h1 className="font-heading text-sm font-medium">{t("title")}</h1>
         <p className="text-xs/relaxed text-muted-foreground">
@@ -41,6 +40,6 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
-    </PageContainer>
+    </>
   );
 }

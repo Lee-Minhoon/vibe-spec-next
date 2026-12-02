@@ -1,4 +1,3 @@
-import { PageContainer } from "@/components/page-container";
 import {
   Empty,
   EmptyContent,
@@ -15,7 +14,7 @@ type StatusScreenProps = {
 
 function StatusScreen({ title, description, action }: StatusScreenProps) {
   return (
-    <PageContainer centered>
+    <main className="flex flex-1 items-center justify-center p-4">
       <Empty>
         <EmptyHeader>
           <EmptyTitle>{title}</EmptyTitle>
@@ -23,7 +22,7 @@ function StatusScreen({ title, description, action }: StatusScreenProps) {
         </EmptyHeader>
         <EmptyContent>{action}</EmptyContent>
       </Empty>
-    </PageContainer>
+    </main>
   );
 }
 
