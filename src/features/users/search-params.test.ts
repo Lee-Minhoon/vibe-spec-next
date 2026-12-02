@@ -58,6 +58,11 @@ describe("loadUserListParams", () => {
     );
   });
 
+  it("falls back to the first page for a page below one", () => {
+    expect(loadUserListParams("?page=0").page).toBe(1);
+    expect(loadUserListParams("?page=-3").page).toBe(1);
+  });
+
   it("round-trips through the serializer", () => {
     const params: UserListParams = {
       search: "tim",

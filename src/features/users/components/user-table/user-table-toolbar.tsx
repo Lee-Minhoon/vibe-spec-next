@@ -12,16 +12,52 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  userRoleSchema,
-  userRoles,
-  userStatuses,
-  userStatusSchema,
-} from "@/features/users/schemas";
+import { userRoles, userStatuses } from "@/features/users/schemas";
 import { userListSearchParams } from "@/features/users/search-params";
 import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
 
 const ALL = "all";
+
+type FilterSelectProps<TValue extends string> = {
+  label: string;
+  allLabel: string;
+  options: { value: TValue; label: string }[];
+  value: TValue | null;
+  onChange: (value: TValue | null) => void;
+};
+
+function FilterSelect<TValue extends string>({
+  label,
+  allLabel,
+  options,
+  value,
+  onChange,
+}: FilterSelectProps<TValue>) {
+  const items = [{ value: ALL, label: allLabel }, ...options];
+
+  return (
+    <Select
+      items={items}
+      value={value ?? ALL}
+      onValueChange={(selected) =>
+        onChange(
+          options.find((option) => option.value === selected)?.value ?? null,
+        )
+      }
+    >
+      <SelectTrigger aria-label={label} className="w-32">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {items.map((item) => (
+          <SelectItem key={item.value} value={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
 
 function UserTableToolbar() {
   const t = useTranslations("Users");
@@ -29,21 +65,9 @@ function UserTableToolbar() {
     useQueryStates(userListSearchParams);
   const [searchInput, setSearchInput] = useState(search);
   const commitSearch = useDebouncedCallback(
-    (value: string) => setParams({ search: value, page: 1 }),
+    (value: string) => setParams({ search: value.trim(), page: 1 }),
     300,
   );
-
-  const roleItems = [
-    { value: ALL, label: t("allRoles") },
-    ...userRoles.map((role) => ({ value: role, label: t(`roles.${role}`) })),
-  ];
-  const statusItems = [
-    { value: ALL, label: t("allStatuses") },
-    ...userStatuses.map((status) => ({
-      value: status,
-      label: t(`statuses.${status}`),
-    })),
-  ];
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -58,48 +82,26 @@ function UserTableToolbar() {
           commitSearch(event.target.value);
         }}
       />
-      <Select
-        items={roleItems}
-        value={role ?? ALL}
-        onValueChange={(value) =>
-          setParams({
-            role: userRoleSchema.safeParse(value).data ?? null,
-            page: 1,
-          })
-        }
-      >
-        <SelectTrigger aria-label={t("roleFilterLabel")} className="w-32">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {roleItems.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select
-        items={statusItems}
-        value={status ?? ALL}
-        onValueChange={(value) =>
-          setParams({
-            status: userStatusSchema.safeParse(value).data ?? null,
-            page: 1,
-          })
-        }
-      >
-        <SelectTrigger aria-label={t("statusFilterLabel")} className="w-32">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {statusItems.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <FilterSelect
+        label={t("roleFilterLabel")}
+        allLabel={t("allRoles")}
+        options={userRoles.map((value) => ({
+          value,
+          label: t(`roles.${value}`),
+        }))}
+        value={role}
+        onChange={(value) => setParams({ role: value, page: 1 })}
+      />
+      <FilterSelect
+        label={t("statusFilterLabel")}
+        allLabel={t("allStatuses")}
+        options={userStatuses.map((value) => ({
+          value,
+          label: t(`statuses.${value}`),
+        }))}
+        value={status}
+        onChange={(value) => setParams({ status: value, page: 1 })}
+      />
     </div>
   );
 }

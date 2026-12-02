@@ -24,21 +24,21 @@ export default function UserPage({ params }: UserPageProps) {
   const t = useTranslations("Users.detail");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-start gap-4 p-4">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-4">
       <Link
         href="/users"
-        className={buttonVariants({ variant: "ghost", size: "sm" })}
+        className={buttonVariants({
+          variant: "ghost",
+          size: "sm",
+          className: "self-start",
+        })}
       >
         <ArrowLeftIcon data-icon="inline-start" />
         {t("back")}
       </Link>
       <Suspense
         fallback={
-          <Skeleton
-            role="status"
-            aria-label={t("loading")}
-            className="h-40 w-full"
-          />
+          <Skeleton role="status" aria-label={t("loading")} className="h-40" />
         }
       >
         <LoadedUserDetail params={params} />
@@ -57,9 +57,5 @@ async function LoadedUserDetail({ params }: Pick<UserPageProps, "params">) {
     throw error;
   });
 
-  return (
-    <div className="w-full">
-      <UserDetail user={user} />
-    </div>
-  );
+  return <UserDetail user={user} />;
 }

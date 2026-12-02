@@ -118,7 +118,7 @@ export async function listUsers(params: UserListParams): Promise<UserList> {
     ? [...filtered].sort((a, b) => a[sort].localeCompare(b[sort]) * direction)
     : filtered;
 
-  const start = (Math.max(1, params.page) - 1) * USER_PAGE_SIZE;
+  const start = (params.page - 1) * USER_PAGE_SIZE;
 
   return {
     items: sorted.slice(start, start + USER_PAGE_SIZE),
